@@ -1,0 +1,38 @@
+{
+  "name": "dsh-soda-github-upload",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "给 DeepSeek Harness 用的 GitHub 上传 skill：PAT 认证、建仓、推前查密钥 / 隐私 / 大文件，附中文在 API 里变问号、中文文件名被 ls-files 转义静默漏扫这些坑。Host 侧是空的，内容全在 SKILL.md。",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "skill",
+    "github",
+    "git",
+    "publish"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ambulr/dsh-soda-github-upload.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

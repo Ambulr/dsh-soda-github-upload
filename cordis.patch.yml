@@ -1,0 +1,5 @@
+- insert:
+    - id: dsh-soda-github-upload
+      name: 'dsh-soda-github-upload'
+      config:
+        enabled: true
