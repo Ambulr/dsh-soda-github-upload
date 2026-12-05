@@ -11,7 +11,8 @@
     "cordis.patch.yml",
     "skills",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "README.zh.md"
   ],
   "keywords": [
     "deepseek-harness",
