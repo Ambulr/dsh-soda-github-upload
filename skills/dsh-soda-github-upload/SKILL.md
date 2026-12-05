@@ -113,6 +113,33 @@ https://registry.npmjs.org/<包名>
 - **该做的是给上游提 issue / PR**，不是另开仓库挂自己名字。
 - 顺带一条：**别人 README 里的成绩不许抄成自己的验证结果**（「整书 1496 章」这种就是抄来的）。
 
+## 发布包的 README 中英双语
+
+**每个发布仓：`README.md` 英文、`README.zh.md` 中文，两个文件顶部互相加一行语言链接。**
+
+市场条目描述本来就是 en/zh 双语，仓库也得对得上 —— 点进去满屏中文会把国际用户挡在门口。中文版留给作者和中文读者。
+
+- 顶部语言行：
+  ```
+  **English** | [中文](README.zh.md)
+  ```
+- **`package.json` 的 `files` 里要加 `README.zh.md`**，否则 npm 包里没有中文版。
+- 英文版不用逐字对照翻译，把「是什么 / 装法 / 用法 / 边界与坑」写清楚；中文版保持原来的完整内容。
+- 推完打开网页点一下两个语言链接，确认能跳（相对链接写错不会有任何报错）。
+
+## 提市场 PR 之前先过四条
+
+以 `awesome-dsh-plugin` 为例，PR 模板的 checklist 就是硬条件，缺一条 CI 红或被维护者打回：
+
+1. 仓库**创建满 1 天**（看仓库 `created_at`，不是发布包的时间）
+2. 仓库有 **`dsh-plugin` topic**
+3. `package.json` 声明 **`dsh.bundle`**（只有 `dsh.client` 装不上）
+4. `category` 在清单里：`agi ui usage theme model identity session memory tools wsl browser vision voice docs skill workflow git notify dev security remote market fun`（主题 / 皮肤用 `theme`）
+
+**不符合就先别提** —— 提上去也要撤。撤 PR：`PATCH /repos/{owner}/{repo}/pulls/{n}` + `{"state":"closed"}`；重提：从 fork 的 `main` 拉分支 → `PUT /contents/data/plugins/owner__repo.yml` → `POST /pulls`（`head: "<user>:<branch>"`）。
+
+两个文件名坑：贡献指南是 **`contributing.md`（小写）**，不是 `CONTRIBUTING.md`；列表数据在 **`data/plugins/owner__repo.yml`**，README 由脚本生成、**不要改 README**。
+
 ## 坑
 
 - **历史很大的仓库别整个推**；只推要发布的子目录（拷到干净目录 `git init`）。
