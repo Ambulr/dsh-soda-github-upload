@@ -144,6 +144,7 @@ https://registry.npmjs.org/<包名>
 
 - **分支必须从刚同步的上游 `main` 拉**，不要从自己别的项目分支上切。实测：两个分支都是从「Add 另一个插件」的提交上切的，那个插件的 entry 跟着进了两个 PR，`Submission gate` 因为它的仓库没满 1 天把两个 PR 一起判红。
 - 同名 entry 在两个 PR 里各一份，先合并的带进去，后合并的会撞车。多出来的条目用 `DELETE /repos/{owner}/{repo}/contents/<path>`（带 `sha` + `branch`）删掉，PR 会自动更新，不用关掉重开。
+- **fork 的 `main` 自己也可能是脏的**：撤掉 PR 时，那个提交还留在 fork 的 main 上。先比 `fork main` 和上游 main 的 sha；不一致就 `PATCH /repos/{fork}/git/refs/heads/main {"sha":<上游main>,"force":true}` 重置，或者直接用上游 main 的 tree 走 Git Data API 重建分支（blobs → trees(`base_tree`) → commits(`parents`=上游 sha) → PATCH ref 带 `force`）。
 
 两个文件名坑：贡献指南是 **`contributing.md`（小写）**，不是 `CONTRIBUTING.md`；列表数据在 **`data/plugins/owner__repo.yml`**，README 由脚本生成、**不要改 README**。
 
