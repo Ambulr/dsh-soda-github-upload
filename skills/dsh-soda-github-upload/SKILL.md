@@ -138,6 +138,13 @@ https://registry.npmjs.org/<包名>
 
 **不符合就先别提** —— 提上去也要撤。撤 PR：`PATCH /repos/{owner}/{repo}/pulls/{n}` + `{"state":"closed"}`；重提：从 fork 的 `main` 拉分支 → `PUT /contents/data/plugins/owner__repo.yml` → `POST /pulls`（`head: "<user>:<branch>"`）。
 
+### 一项目一 PR
+
+有几个项目就提几次，**一个 PR 只放一个 entry**。两个坑一起踩过：
+
+- **分支必须从刚同步的上游 `main` 拉**，不要从自己别的项目分支上切。实测：两个分支都是从「Add 另一个插件」的提交上切的，那个插件的 entry 跟着进了两个 PR，`Submission gate` 因为它的仓库没满 1 天把两个 PR 一起判红。
+- 同名 entry 在两个 PR 里各一份，先合并的带进去，后合并的会撞车。多出来的条目用 `DELETE /repos/{owner}/{repo}/contents/<path>`（带 `sha` + `branch`）删掉，PR 会自动更新，不用关掉重开。
+
 两个文件名坑：贡献指南是 **`contributing.md`（小写）**，不是 `CONTRIBUTING.md`；列表数据在 **`data/plugins/owner__repo.yml`**，README 由脚本生成、**不要改 README**。
 
 ## 坑

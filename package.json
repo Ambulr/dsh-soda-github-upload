@@ -1,6 +1,6 @@
 {
   "name": "dsh-soda-github-upload",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "type": "module",
   "description": "给 DeepSeek Harness 用的 GitHub 上传 skill：PAT 认证、建仓、推前查密钥 / 隐私 / 大文件，附中文在 API 里变问号、中文文件名被 ls-files 转义静默漏扫这些坑。Host 侧是空的，内容全在 SKILL.md。",
   "exports": {
